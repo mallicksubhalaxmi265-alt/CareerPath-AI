@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ job.role }} - CareerPath AI</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="job-details-page">
+
+        <h1>{{ job.role }}</h1>
+
+        <h2>{{ job.company }}</h2>
+
+        <p>
+            <strong>Location:</strong>
+            {{ job.location }}
+        </p>
+
+        <p>
+            <strong>Job Type:</strong>
+            {{ job.job_type }}
+        </p>
+
+        <hr>
+
+        <h3>Job Description</h3>
+
+        <p>
+            {{ job.description }}
+        </p>
+
+        <h3>Required Skills</h3>
+
+        <p>
+            {{ job.required_skills }}
+        </p>
+
+        <br>
+
+        <a href="{{ url_for('save_job', job_id=job.id) }}" class="dashboard-button">
+            Save Job
+        </a>
+        
+        <a href="{{ url_for('apply_job', job_id=job.id) }}" class="dashboard-button">
+        Apply Now
+        </a>
+
+        <a href="/job_matches" class="dashboard-button">
+            ← Back to Job Matches
+        </a>
+
+    </div>
+
+</body>
+</html>

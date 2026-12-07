@@ -1,0 +1,65 @@
+<!DOCTYPE html><html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Saved Jobs - CareerPath AI</title>
+
+<link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head><body><div class="container">
+
+    {% if saved_jobs %}
+
+        {% for job in saved_jobs %}
+
+            <div class="job-card">
+
+                <h2>{{ job.role }}</h2>
+
+                <p><strong>Company:</strong> {{ job.company }}</p>
+
+                <p><strong>Location:</strong> {{ job.location }}</p>
+
+                <p><strong>Job Type:</strong> {{ job.job_type }}</p>
+
+                <p><strong>Status:</strong> {{ job.status }}</p>
+
+                <a href="{{ url_for('job_details', job_id=job.id) }}"
+                    class="dashboard-button">
+                    View Details
+                </a>
+                <a href="{{ url_for('remove_saved_job', application_id=job.application_id) }}"
+                    class="remove-job-btn">
+                    Remove
+                </a>
+
+                {% if loop.last %}
+                <div class="back-button-container">
+                <a href="{{ url_for('job_matches') }}" class="dashboard-button">
+                Back to Job Matches
+                </a>
+            </div>
+{% endif %}
+
+                </div>
+
+            </div>
+
+            <hr>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>You haven't saved any jobs yet.</p>
+
+    {% endif %}
+
+    
+
+    
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CareerPath AI - Jobs</title>
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="jobs-pages">
+    
+
+    <h1>Available Jobs</h1>
+
+    {% for job in jobs %}
+
+        <div>
+            <h2>{{ job.role }}</h2>
+
+            <p><strong>Company:</strong> {{ job.company }}</p>
+            <p><strong>Location:</strong> {{ job.location }}</p>
+            <p><strong>Job Type:</strong> {{ job.job_type }}</p>
+            <p><strong>Description:</strong> {{ job.description }}</p>
+            <p><strong>Required Skills:</strong> {{ job.required_skills }}</p>
+        </div>
+
+        <hr>
+
+    {% endfor %}
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Resume Analyzer - CareerPath AI</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            CareerPath AI
+        </div>
+
+        <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/logout">Logout</a>
+        </div>
+
+    </nav>
+
+
+    <!-- RESUME ANALYZER -->
+
+    <main class="resume-container">
+
+        <div class="resume-card">
+
+            <div class="resume-icon">
+                📄
+            </div>
+
+            <h1>Resume Analyzer</h1>
+
+            <p>
+                Upload your resume in PDF format.
+                CareerPath AI will analyze it and identify
+                your technical skills.
+            </p>
+
+            <form method="POST"
+                action="/resume"
+                enctype="multipart/form-data">
+
+                <label for="resume">
+                    Choose Your Resume
+                </label>
+
+                <input
+                    type="file"
+                    id="resume"
+                    name="resume"
+                    accept=".pdf"
+                    required
+                >
+
+                <small class="resume-help">
+                    Supported format: PDF | Maximum file size: 5 MB
+                </small>
+
+                <button type="submit" class="dashboard-button">
+                    Analyze Resume
+                </button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>© 2026 CareerPath AI</p>
+    </footer>
+
+</body>
+
+</html>

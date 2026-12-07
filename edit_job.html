@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Job - CareerPath AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="edit-job-page">
+
+    <!-- PAGE HEADER -->
+    <div class="edit-job-header">
+
+        <div>
+            <h1>Edit Job Details</h1>
+            <p>Update job information and required skills.</p>
+        </div>
+
+        <div class="edit-job-header-buttons">
+
+            <a href="{{ url_for('admin_dashboard') }}"
+               class="edit-job-nav-btn">
+                Admin Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- EDIT JOB FORM -->
+    <div class="edit-job-card">
+
+        <div class="edit-job-title">
+            <h2>Job Information</h2>
+            <p>Make the necessary changes to the job listing.</p>
+        </div>
+
+        <form method="POST"
+              action="{{ url_for('edit_job', job_id=job.id) }}">
+
+            <!-- JOB ROLE -->
+            <div class="edit-job-form-group">
+                <label for="role">Job Role</label>
+
+                <input
+                    type="text"
+                    id="role"
+                    name="role"
+                    value="{{ job.role }}"
+                    placeholder="Enter job role"
+                    required>
+            </div>
+
+
+            <!-- COMPANY -->
+            <div class="edit-job-form-group">
+                <label for="company">Company Name</label>
+
+                <input
+                    type="text"
+                    id="company"
+                    name="company"
+                    value="{{ job.company }}"
+                    placeholder="Enter company name"
+                    required>
+            </div>
+
+
+            <!-- LOCATION -->
+            <div class="edit-job-form-group">
+                <label for="location">Location</label>
+
+                <input
+                    type="text"
+                    id="location"
+                    name="location"
+                    value="{{ job.location }}"
+                    placeholder="Enter job location"
+                    required>
+            </div>
+
+
+            <!-- JOB TYPE -->
+            <div class="edit-job-form-group">
+                <label for="job_type">Job Type</label>
+
+                <select id="job_type"
+                        name="job_type"
+                        required>
+
+                    <option value="Full-time"
+                        {% if job.job_type == 'Full-time' %}selected{% endif %}>
+                        Full-time
+                    </option>
+
+                    <option value="Part-time"
+                        {% if job.job_type == 'Part-time' %}selected{% endif %}>
+                        Part-time
+                    </option>
+
+                    <option value="Internship"
+                        {% if job.job_type == 'Internship' %}selected{% endif %}>
+                        Internship
+                    </option>
+
+                    <option value="Remote"
+                        {% if job.job_type == 'Remote' %}selected{% endif %}>
+                        Remote
+                    </option>
+
+                </select>
+            </div>
+
+
+            <!-- REQUIRED SKILLS -->
+            <div class="edit-job-form-group">
+                <label for="required_skills">Required Skills</label>
+
+                <textarea
+                    id="required_skills"
+                    name="required_skills"
+                    rows="5"
+                    placeholder="Example: Python, SQL, HTML, CSS"
+                    required>{{ job.required_skills }}</textarea>
+
+                <small>
+                    Enter the required skills separated by commas.
+                </small>
+            </div>
+
+
+            <!-- FORM BUTTONS -->
+            <div class="edit-job-actions">
+
+                <button type="submit"
+                        class="edit-job-save-btn">
+                    Save Changes
+                </button>
+
+                <a href="{{ url_for('admin_dashboard') }}"
+                class="edit-job-cancel-btn">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CareerPath AI - Job Matches</title>
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="job-matches-pages">
+    <nav class="job-navbar"><span class="nav-title">Recommended Jobs</span>
+
+<a href="{{ url_for('saved_jobs') }}" class="saved-jobs-btn">
+    Saved Jobs
+</a>
+
+<a href="{{ url_for('applied_jobs') }}" class="saved-jobs-btn">
+    Applied Jobs
+</a>
+
+</nav>
+
+<main class="job-matches-main">
+
+    <!-- YOUR SKILLS - NOW AT THE TOP -->
+    <div class="user-skills-section">
+        <h3>Your Skills</h3>
+
+        <div class="user-skills-list">
+            {% for skill in user_skills %}
+                <span class="user-skill-tag">{{ skill }}</span>
+            {% endfor %}
+        </div>
+    </div>
+
+
+<!-- JOB SEARCH AND FILTERS -->
+
+<div class="job-filter-section">
+
+    <h2>Find Your Best Job Match</h2>
+
+    <input
+        type="text"
+        id="jobSearch"
+        placeholder="Search by job role or company..."
+    >
+
+    <div class="filter-options">
+
+        <select id="locationFilter">
+            <option value="">All Locations</option>
+        </select>
+
+        <select id="jobTypeFilter">
+            <option value="">All Job Types</option>
+        </select>
+
+        <select id="sortJobs">
+            <option value="default">Sort Jobs</option>
+            <option value="high">Highest Match First</option>
+            <option value="low">Lowest Match First</option>
+        </select>
+
+    </div>
+
+</div>
+
+
+    <hr>
+
+    <p id="noJobsMessage" style="display: none; text-align: center; color: #777; font-size: 18px;">
+    No jobs found matching your search. Try different filters!
+</p>
+
+    {% for job in jobs %}
+
+        <div class="job-matches-container"
+            data-role="{{ job.role | lower }}"
+            data-company="{{ job.company | lower }}"
+            data-location="{{ job.location | lower }}"
+            data-job-type="{{ job.job_type | lower }}"
+            data-match="{{ job.match_percentage }}">
+            <h2>{{ job.role }}</h2>
+
+            <p><strong>Company:</strong> {{ job.company }}</p>
+            <p><strong>Location:</strong> {{ job.location }}</p>
+            <p><strong>Job Type:</strong> {{ job.job_type }}</p>
+
+            <p>
+                <strong>Match:</strong>
+                {{ job.match_percentage }}%
+            </p>
+
+            <p>
+                <strong>Missing Skills:</strong>
+
+                {% if job.missing_skills %}
+                    {{ job.missing_skills | join(", ") }}
+                {% else %}
+                    No missing skills 🎉
+                {% endif %}
+            </p>
+            <a href="{{ url_for('job_details', job_id=job.id) }}" class="dashboard-button">
+                View Details
+            </a> 
+
+            {% if job.already_applied %}
+                <button class="dashboard-button" disabled>
+                Applied ✓
+            </button>
+            {% else %}
+            <a href="{{ url_for('apply_job', job_id=job.id) }}"
+            class="dashboard-button">
+            Apply Now
+            </a>
+{% endif %} 
+
+            <p>
+                <strong>Required Skills:</strong>
+                {{ job.required_skills }}
+            </p>
+
+            <p>
+                <strong>Matched Skills:</strong>
+                {{ job.matched_skills | join(", ") }}
+            </p>
+
+            <hr>
+        </div>
+
+    {% endfor %}
+
+    <script>
+
+const searchInput = document.getElementById("jobSearch");
+const locationFilter = document.getElementById("locationFilter");
+const jobTypeFilter = document.getElementById("jobTypeFilter");
+const sortJobs = document.getElementById("sortJobs");
+
+const jobContainer = document.querySelectorAll(".job-matches-container");
+
+// Populate location and job type filters automatically
+
+const locations = new Set();
+const jobTypes = new Set();
+
+jobContainer.forEach(job => {
+
+    locations.add(job.dataset.location);
+    jobTypes.add(job.dataset.jobType);
+
+});
+
+locations.forEach(location => {
+
+    if (location) {
+        const option = document.createElement("option");
+        option.value = location;
+        option.textContent = location;
+        locationFilter.appendChild(option);
+    }
+
+});
+
+jobTypes.forEach(type => {
+
+    if (type) {
+        const option = document.createElement("option");
+        option.value = type;
+        option.textContent = type;
+        jobTypeFilter.appendChild(option);
+    }
+
+});
+
+// Search, filter and sort jobs
+
+function filterJobs() {
+
+const search = searchInput.value.toLowerCase().trim();
+const location = locationFilter.value;
+const jobType = jobTypeFilter.value;
+
+const jobs = Array.from(jobContainer);
+
+let visibleJobs = 0;
+
+jobs.forEach(job => {
+
+    const role = job.dataset.role;
+    const company = job.dataset.company;
+    const jobLocation = job.dataset.location;
+    const type = job.dataset.jobType;
+
+    const matchesSearch =
+        role.includes(search) || company.includes(search);
+
+    const matchesLocation =
+        !location || jobLocation === location;
+
+    const matchesType =
+        !jobType || type === jobType;
+
+    if (matchesSearch && matchesLocation && matchesType) {
+        job.style.display = "block";
+        visibleJobs++;
+    } else {
+        job.style.display = "none";
+    }
+
+});
+
+// Show message when no jobs match
+const noJobsMessage = document.getElementById("noJobsMessage");
+
+noJobsMessage.style.display =
+    visibleJobs === 0 ? "block" : "none";
+
+// Sort jobs by match percentage
+const sortValue = sortJobs.value;
+
+if (sortValue !== "default") {
+
+    const sortedJobs = jobs.sort((a, b) => {
+
+        const matchA = Number(a.dataset.match);
+        const matchB = Number(b.dataset.match);
+
+        return sortValue === "high"
+            ? matchB - matchA
+            : matchA - matchB;
+
+    });
+
+    const parent = jobs[0]?.parentElement;
+
+    if (parent) {
+        sortedJobs.forEach(job => parent.appendChild(job));
+    }
+
+}
+
+}
+
+searchInput.addEventListener("input", filterJobs);
+locationFilter.addEventListener("change", filterJobs);
+jobTypeFilter.addEventListener("change", filterJobs);
+sortJobs.addEventListener("change", filterJobs);
+
+</script>
+    
+
+</body>
+</html>

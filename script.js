@@ -1,0 +1,1 @@
+console.log("CareerPath AI loaded successfully!");

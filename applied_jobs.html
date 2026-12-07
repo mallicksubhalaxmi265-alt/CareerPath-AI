@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applied Jobs - CareerPath AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body><div class="job-matches-page">
+    <h1>Applied Jobs</h1>
+
+
+{% if applied_jobs %}
+
+    <div class="job-list">
+
+        {% for job in applied_jobs %}
+
+            <div class="job-card">
+
+                <h2>{{ job.role }}</h2>
+
+                <p><strong>Company:</strong> {{ job.company }}</p>
+
+                <p><strong>Location:</strong> {{ job.location }}</p>
+
+                <p><strong>Job Type:</strong> {{ job.job_type }}</p>
+
+                <p>
+                    <strong>Applied Date:</strong>
+                    {{ job.applied_at }}
+                </p>
+
+                <span class="application-status">
+                    {{ job.status }}
+                </span>
+
+                <!-- APPLICATION PROGRESS TRACKER -->
+
+{% if job.status == 'Rejected' %}
+
+<div class="rejected-status">
+    ❌ Application Rejected
+</div>
+
+{% else %}
+
+{% set stage = {
+    'Applied': 1,
+    'Under Review': 2,
+    'Interview Scheduled': 3,
+    'Selected': 4
+}.get(job.status, 0) %}
+
+<div class="application-progress">
+
+    <div class="progress-step {% if stage >= 1 %}completed{% endif %}">
+        <div class="progress-circle">1</div>
+        <span>Applied</span>
+    </div>
+
+    <div class="progress-line {% if stage >= 2 %}completed{% endif %}"></div>
+
+    <div class="progress-step {% if stage >= 2 %}completed{% endif %}">
+        <div class="progress-circle">2</div>
+        <span>Under Review</span>
+    </div>
+
+    <div class="progress-line {% if stage >= 3 %}completed{% endif %}"></div>
+
+    <div class="progress-step {% if stage >= 3 %}completed{% endif %}">
+        <div class="progress-circle">3</div>
+        <span>Interview</span>
+    </div>
+
+    <div class="progress-line {% if stage >= 4 %}completed{% endif %}"></div>
+
+    <div class="progress-step {% if stage >= 4 %}completed{% endif %}">
+        <div class="progress-circle">4</div>
+        <span>Selected</span>
+    </div>
+
+</div>
+
+{% endif %}
+
+                <br><br>
+
+                <a href="{{ url_for('job_details', job_id=job.id) }}"
+                class="dashboard-button">
+                    View Details
+                </a>
+
+                
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+{% else %}
+
+    <div class="no-jobs">
+        <h2>No Applied Jobs Found</h2>
+        <p>You haven't applied for any jobs yet.</p>
+
+        <a href="{{ url_for('job_matches') }}"
+        class="dashboard-button">
+            Explore Jobs
+        </a>
+    </div>
+
+{% endif %}
+
+</div></body>
+</html>

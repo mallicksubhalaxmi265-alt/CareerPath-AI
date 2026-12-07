@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Job - CareerPath AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <body>
+
+    <!-- PAGE NAVIGATION -->
+    <div class="page-navigation">
+
+        <a href="/" class="nav-back-btn">
+            🏠 Home
+        </a>
+
+        <a href="{{ url_for('admin_dashboard') }}" class="nav-back-btn">
+            Admin Dashboard
+        </a>
+
+        <button type="button" class="nav-back-btn"
+            onclick="if (history.length > 1) { history.back(); } else { window.location.href='{{ url_for('admin_dashboard') }}'; }">
+            ← Previous Page
+        </button>
+
+    </div>
+
+    <div class="admin-container">
+
+        <h1>Add New Job</h1>
+
+        <form action="{{ url_for('add_job') }}" method="POST">
+
+            <input type="text" name="role" placeholder="Job Role" required>
+
+            <input type="text" name="company" placeholder="Company Name" required>
+
+            <input type="text" name="location" placeholder="Location" required>
+
+            <input type="text" name="job_type" placeholder="Job Type" required>
+
+            <textarea name="required_skills"
+                placeholder="Required Skills (Python, SQL, HTML)"
+                required></textarea>
+
+            <button type="submit" class="admin-btn">
+                Add Job
+            </button>
+
+        </form>
+
+        <br>
+
+        
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Applications - CareerPath AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="admin-container application-management-page">
+
+    <div class="application-page-header">
+        <div>
+            <h1>Application Management</h1>
+            <p>View and manage all candidate applications.</p>
+        </div>
+
+        <div class="application-header-buttons">
+            <a href="/" class="breadcrumb-btn">🏠 Home</a>
+            <a href="{{ url_for('admin_dashboard') }}" class="breadcrumb-btn">
+                Admin Dashboard
+            </a>
+        </div>
+    </div>
+
+    <div class="application-table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Applicant</th>
+                    <th>Email</th>
+                    <th>Job Role</th>
+                    <th>Company</th>
+                    <th>Status</th>
+                    <th>Applied At</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for application in applications %}
+                <tr>
+                    <td>{{ application.id }}</td>
+                    <td>{{ application.name }}</td>
+                    <td>{{ application.email }}</td>
+                    <td>{{ application.role }}</td>
+                    <td>{{ application.company }}</td>
+
+                    <td>
+                        <form method="POST"
+                            action="{{ url_for('admin_update_application_status', application_id=application.id) }}">
+
+                            <select name="status">
+                                <option value="Applied" {% if application.status == 'Applied' %}selected{% endif %}>Applied</option>
+                                <option value="Under Review" {% if application.status == 'Under Review' %}selected{% endif %}>Under Review</option>
+                                <option value="Interview Scheduled" {% if application.status == 'Interview Scheduled' %}selected{% endif %}>Interview Scheduled</option>
+                                <option value="Selected" {% if application.status == 'Selected' %}selected{% endif %}>Selected</option>
+                                <option value="Rejected" {% if application.status == 'Rejected' %}selected{% endif %}>Rejected</option>
+                            </select>
+
+                            <button type="submit" class="application-update-btn">
+                                Update
+                            </button>
+                        </form>
+                    </td>
+
+                    <td>{{ application.applied_at }}</td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="7">No applications found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="page-back-button">
+        <a href="{{ url_for('admin_dashboard') }}" class="breadcrumb-btn">
+            ← Go Back
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

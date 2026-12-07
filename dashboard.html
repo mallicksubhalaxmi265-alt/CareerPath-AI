@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - CareerPath AI</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            CareerPath AI
+        </div>
+
+        <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/logout">Logout</a>
+        </div>
+
+    </nav>
+
+
+    <!-- DASHBOARD -->
+
+    <main class="dashboard-container">
+
+        <div class="dashboard-header">
+
+            <div>
+                <h1>
+                    Welcome, {{ session["user_name"] }} 👋
+                </h1>
+
+                <p>
+                    Manage your career journey from one place.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- DASHBOARD CARDS -->
+
+        <div class="dashboard-grid">
+
+            <!-- RESUME -->
+
+            <div class="dashboard-card">
+
+                <div class="dashboard-icon">
+                    📄
+                </div>
+
+                <h2>
+                    Resume Analyzer
+                </h2>
+
+                <p>
+                    Upload your resume and discover
+                    your technical skills.
+                </p>
+
+                <a href="/resume" class="dashboard-button">
+                    upload Resume
+                </a>    
+                
+                
+
+            </div>
+
+
+            <!-- SKILLS -->
+
+            <div class="dashboard-card">
+
+                <div class="dashboard-icon">
+                    🧠
+                </div>
+
+                <h2>
+                    My Skills
+                </h2>
+
+                <p>
+                    View the skills detected from
+                    your resume.
+                </p>
+
+                <a href="{{ url_for('resume') }}" class="dashboard-button">
+                View Skills
+                </a>
+
+            </div>
+
+
+            <!-- JOBS -->
+
+            <div class="dashboard-card">
+
+                <div class="dashboard-icon">
+                    🎯
+                </div>
+
+                <h2>
+                    Job Matches
+                </h2>
+
+                <p>
+                    Find jobs that match your
+                    skills and career goals.
+                </p>
+
+                <a href="{{ url_for('job_matches') }}" class="dashboard-button">
+                Find Jobs
+                </a>
+            </div>
+
+
+            <!-- APPLICATIONS -->
+
+            <div class="dashboard-card">
+
+                <div class="dashboard-icon">
+                    📊
+                </div>
+
+                <h2>
+                    Applications
+                </h2>
+
+                <p>
+                    Track your saved jobs and
+                    applications.
+                </p>
+
+                <a href="{{ url_for('applied_jobs') }}" class="dashboard-button">
+                Track Applications
+                </a>
+                
+
+            </div>
+
+        </div>
+
+        <!-- APPLICATION STATISTICS -->
+
+<section class="application-dashboard">
+
+    <h2>My Application Statistics</h2>
+
+    <p>Track your job application progress.</p>
+
+    <div class="application-stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon">📋</div>
+            <h3>Total Applied</h3>
+            <h1>{{ stats.total_applied or 0 }}</h1>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🔍</div>
+            <h3>Under Review</h3>
+            <h1>{{ stats.under_review or 0 }}</h1>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <h3>Interviews</h3>
+            <h1>{{ stats.interviews or 0 }}</h1>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🏆</div>
+            <h3>Selected</h3>
+            <h1>{{ stats.selected or 0 }}</h1>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">❌</div>
+            <h3>Rejected</h3>
+            <h1>{{ stats.rejected or 0 }}</h1>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- RECENT APPLICATION ACTIVITY -->
+
+<section class="recent-activity">
+
+    <h2>Recent Application Activity</h2>
+    <p>Keep track of your latest job applications.</p>
+
+    {% if recent_applications %}
+
+    <div class="recent-application-list">
+
+        {% for job in recent_applications %}
+
+        <div class="recent-application-card">
+
+            <div class="recent-job-info">
+                <h3>{{ job.role }}</h3>
+                <p>{{ job.company }}</p>
+                <small>Applied on: {{ job.applied_at }}</small>
+            </div>
+
+            <span class="recent-status">
+                {{ job.status }}
+            </span>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="no-recent-applications">
+        <p>You haven't applied for any jobs yet.</p>
+        <a href="{{ url_for('job_matches') }}" class="dashboard-button">
+            Explore Jobs
+        </a>
+    </div>
+
+    {% endif %}
+
+    <div class="view-all-applications">
+        <a href="{{ url_for('applied_jobs') }}">
+            View All Applications →
+        </a>
+    </div>
+
+</section>
+
+
+        <!-- CAREER PROGRESS -->
+
+        <section class="career-progress">
+
+            <h2>
+                Your Career Progress
+            </h2>
+
+            <p>
+                Complete your profile and upload your
+                resume to start receiving personalized
+                career recommendations.
+            </p>
+
+            <div class="progress-container">
+
+                <div class="progress-bar-dashboard"></div>
+
+            </div>
+
+            <span>
+                Profile Setup — 20%
+            </span>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            © 2026 CareerPath AI
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Resume Analysis Results - CareerPath AI</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="resume-result-page">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <div class="logo">
+            CareerPath <span>AI</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/resume">Resume Upload</a>
+            <a href="/logout">Logout</a>
+        </div>
+
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="resume-result-container">
+
+        <div class="resume-result-card">
+
+            <!-- SUCCESS HEADER -->
+            <div class="result-success-icon">
+                <span>✓</span>
+            </div>
+
+            <span class="result-label">
+                RESUME ANALYSIS COMPLETED
+            </span>
+
+            <h1>Your Resume Analysis Results</h1>
+
+            <p class="result-description">
+                Our resume analysis system has scanned your uploaded
+                resume and identified the following technical skills.
+            </p>
+
+            <!-- ANALYSIS SUMMARY -->
+            <div class="result-summary">
+
+                <div class="summary-item">
+                    <div class="summary-icon">📄</div>
+                    <div>
+                        <h3>Resume</h3>
+                        <p>Successfully Analyzed</p>
+                    </div>
+                </div>
+
+                <div class="summary-item">
+                    <div class="summary-icon">🎯</div>
+                    <div>
+                        <h3>{{ skills|length }}</h3>
+                        <p>Skills Detected</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- DETECTED SKILLS -->
+            {% if skills %}
+
+                <div class="skills-heading">
+                    <h2>🚀 Detected Technical Skills</h2>
+
+                    <p>
+                        We identified {{ skills|length }}
+                        skill(s) from your resume.
+                    </p>
+                </div>
+
+                <div class="detected-skills">
+
+                    {% for skill in skills %}
+
+                        <span class="skill-tag">
+                            <span class="skill-check">✓</span>
+                            {{ skill }}
+                        </span>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="result-tip">
+                    <span>💡</span>
+                    <p>
+                        Your detected skills will be used to find
+                        suitable job opportunities based on your
+                        technical profile.
+                    </p>
+                </div>
+
+            {% else %}
+
+                <div class="no-skills-box">
+
+                    <div class="no-skills-icon">🔍</div>
+
+                    <h3>No Matching Skills Found</h3>
+
+                    <p>
+                        We couldn't identify matching technical
+                        skills in your resume. Try uploading an
+                        updated resume with a clearly labelled
+                        Technical Skills section.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+            <!-- ACTION BUTTONS -->
+            <div class="result-buttons">
+
+                <a href="/resume" class="result-upload-btn">
+                    📄 Upload Another Resume
+                </a>
+
+                <a href="/job_matches" class="result-jobs-btn">
+                    🎯 View Job Matches
+                </a>
+
+                <a href="/dashboard" class="result-dashboard-btn">
+                    ← Back to Dashboard
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 CareerPath AI | Smart Resume Analysis</p>
+    </footer>
+
+</body>
+
+</html>
+
+
